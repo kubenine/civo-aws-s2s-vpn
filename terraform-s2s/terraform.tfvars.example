@@ -1,0 +1,37 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it (it contains your resource IDs).
+
+# ─── AWS ──────────────────────────────────────────────────────────────────────
+
+# AWS region where your VPC lives
+aws_region = "us-east-1"
+
+# VPC to attach the VPN Gateway to
+# Find it: AWS Console → VPC → Your VPCs → VPC ID column
+aws_vpc_id = "vpc-xxxxxxxxxxxxxxxxx"
+
+# CIDR block of the AWS VPC (rightsubnet in strongSwan config)
+aws_vpc_cidr = "10.10.0.0/16"
+
+# Route table(s) that should learn the Civo subnet route via the VPN Gateway.
+# Usually the route table of the subnet where your test EC2 instance lives.
+# Find it: AWS Console → VPC → Route tables → Route table ID column
+aws_route_table_ids = ["rtb-xxxxxxxxxxxxxxxxx"]
+
+# Security group attached to the EC2 instance(s) that need to receive ICMP from Civo.
+# Find it: AWS Console → EC2 → Security Groups → Security group ID column
+aws_security_group_id = "sg-xxxxxxxxxxxxxxxxx"
+
+# ─── Civo ─────────────────────────────────────────────────────────────────────
+
+# Public IP of the Civo VM running strongSwan.
+# Must match the IP Civo assigned — check with: civo instance show <name>
+civo_vm_public_ip = "1.2.3.4"
+
+# CIDR block of the Civo network (leftsubnet in strongSwan config)
+# Civo's default network is 192.168.1.0/24
+civo_subnet_cidr = "192.168.1.0/24"
+
+# ─── Tags ─────────────────────────────────────────────────────────────────────
+
+environment = "dev"
